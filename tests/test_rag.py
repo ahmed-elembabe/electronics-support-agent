@@ -94,7 +94,7 @@ def test_uncovered_question_returns_nothing(index_dir, question):
 def test_missing_index_is_a_structured_error(tmp_path):
     result = search_store_documents("warranty", tmp_path)
     assert isinstance(result, ToolError)
-    assert result.code == ErrorCode.DATABASE_ERROR
+    assert result.code == ErrorCode.INDEX_NOT_BUILT
     assert "not been built" in result.message
     assert list(tmp_path.iterdir()) == []
 

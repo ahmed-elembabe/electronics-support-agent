@@ -9,6 +9,8 @@ from pathlib import Path
 from support_agent.agent import SupportChat
 from support_agent.db import PROJECT_ROOT
 from support_agent.llm import build_models
+from support_agent.rag.index import index_exists
+from support_agent.rag.settings import INDEX_DIR
 from support_agent.seed import seed
 from support_agent.settings import Settings
 from support_agent.tools import ToolContext
@@ -121,6 +123,9 @@ def main() -> None:
         build_models(settings)
     except RuntimeError as error:
         sys.exit(str(error))
+    # من غير الفهرس النتيجة هتظلم الموديل فبنقف من الأول
+    if not index_exists(INDEX_DIR):
+        sys.exit("The document index is missing. Run: uv run python -m support_agent.rag")
     if args.fresh:
         args.results.unlink(missing_ok=True)
 

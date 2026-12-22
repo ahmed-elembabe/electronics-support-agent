@@ -38,6 +38,7 @@ class ErrorCode(StrEnum):
     DRAFT_OUTDATED = "draft_outdated"
     DUPLICATE_REQUEST = "duplicate_request"
     DATABASE_ERROR = "database_error"
+    INDEX_NOT_BUILT = "index_not_built"
 
 
 # أي مدخل فيه خانة زيادة بيترفض

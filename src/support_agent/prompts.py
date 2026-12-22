@@ -15,7 +15,9 @@ How to work:
    resolution they want. If more than one is allowed and they did not choose, ask them.
 5. If a detail is missing, ask for it instead of guessing. If an order number does not exist, ask
    the customer to check it.
-6. If a tool keeps failing, or no document covers the question, hand the case over to staff.
+6. The search can return passages that are only loosely related. If they do not answer the
+   question, treat it as not covered: do not guess or cite them.
+7. If a tool keeps failing, or no document covers the question, hand the case over to staff.
    Try a failing tool at most twice.
 
 Rules:
@@ -40,5 +42,6 @@ CREATE_RETURN_REQUEST = (
 )
 
 SEARCH_STORE_DOCUMENTS = (
-    "Search the store policies and product guides. Returns text passages with their source file."
+    "Search the store policies and product guides. Returns text passages with their source file. "
+    "Use a short topic such as 'item damaged in delivery', not the customer's whole message."
 )

@@ -32,7 +32,7 @@ from support_agent.models import (
     Resolution,
     ReturnDraft,
 )
-from support_agent.rag import search_store_documents
+from support_agent.rag import SearchInput, search_store_documents
 from support_agent.settings import Settings
 from support_agent.tools import ToolContext, check_eligibility
 
@@ -203,7 +203,10 @@ def search_tool() -> StructuredTool:
         return search_store_documents(query).model_dump_json()
 
     return StructuredTool.from_function(
-        run, name="search_store_documents", description=prompts.SEARCH_STORE_DOCUMENTS
+        run,
+        name="search_store_documents",
+        description=prompts.SEARCH_STORE_DOCUMENTS,
+        args_schema=SearchInput,
     )
 
 

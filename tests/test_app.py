@@ -24,6 +24,7 @@ def app(context, monkeypatch):
     model = FakeModel(script=[call("create_return_request", **RETURN), final("return_created")])
     seed(context.db_path, date.today())
     monkeypatch.setattr("support_agent.db.DEFAULT_DB_PATH", context.db_path)
+    monkeypatch.setattr("support_agent.rag.index.index_exists", lambda folder: True)
     monkeypatch.setattr("support_agent.llm.build_models", lambda settings: [model])
     monkeypatch.setattr("support_agent.settings.Settings", lambda: Settings(_env_file=None))
     return AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=60).run()

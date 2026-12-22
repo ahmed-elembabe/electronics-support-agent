@@ -49,7 +49,7 @@ def search_store_documents(query: str, index_dir: Path = INDEX_DIR) -> SearchRes
 
     if not index_exists(index_dir):
         return ToolError(
-            code=ErrorCode.DATABASE_ERROR,
+            code=ErrorCode.INDEX_NOT_BUILT,
             message="The document index has not been built. Hand over to staff.",
         )
 
