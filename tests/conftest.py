@@ -1,6 +1,12 @@
+import sys
+import types
 from datetime import date
 
 import pytest
+
+sys.modules.setdefault(
+    "support_agent.rag", types.SimpleNamespace(search_store_documents=lambda query: None)
+)
 
 from support_agent.seed import seed
 from support_agent.tools import ToolContext
