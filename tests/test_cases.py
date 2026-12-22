@@ -27,3 +27,12 @@ def test_case_ids_and_sources_are_valid():
     for case in CASES:
         for source in case["sources"]:
             assert (PROJECT_ROOT / "data" / "kb" / source).exists()
+
+
+# الحقول دي بيقراها برنامج التقييم في كل حالة
+# لو واحد منها ناقص التشغيل بيقع في النص
+@pytest.mark.parametrize("case", CASES, ids=lambda c: c["id"])
+def test_every_case_has_the_fields_the_runner_reads(case):
+    required = {"id", "messages", "decision", "required_tools", "forbidden_tools", "sources"}
+    assert required <= case.keys()
+    assert case["decision"] != "return_created" or "resolution" in case
