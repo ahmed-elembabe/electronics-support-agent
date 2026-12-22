@@ -58,6 +58,8 @@ class Turn:
     reply: AgentReply | None = None
     pending: ReturnDraft | None = None
     error: str | None = None
+    # أسماء الموديلات اللي ردت فعلا لأن الاحتياطي ممكن يشتغل
+    models: set[str] = field(default_factory=set)
 
 
 # محادثة واحدة مع عميل واحد
@@ -168,6 +170,8 @@ class SupportChat:
             turn.reply = change.get("structured_response") or turn.reply
             for message in change.get("messages", []):
                 if isinstance(message, AIMessage):
+                    if name := message.response_metadata.get("model_name"):
+                        turn.models.add(name)
                     for call in message.tool_calls:
                         if call["name"] != "AgentReply":
                             turn.steps.append(Step("action", call["name"], call["args"]))
