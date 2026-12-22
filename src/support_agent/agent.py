@@ -18,6 +18,7 @@ from langchain_core.tools import StructuredTool, ToolException
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_mcp_adapters.tools import load_mcp_tools
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.types import Command, interrupt
 
 from support_agent import prompts
@@ -28,6 +29,7 @@ from support_agent.models import (
     Decision,
     EligibilityInput,
     PrepareReturnInput,
+    Resolution,
     ReturnDraft,
 )
 from support_agent.rag import search_store_documents
@@ -71,7 +73,10 @@ class SupportChat:
         self.interrupt_id: str | None = None
         self.pending: ReturnDraft | None = None
         # الذاكرة القصيرة وبتفضل موجودة طول ما المحادثة مفتوحة
-        self.memory = InMemorySaver()
+        # بنقول لها الأنواع بتاعتنا اللي مسموح تتخزن
+        self.memory = InMemorySaver(
+            serde=JsonPlusSerializer(allowed_msgpack_modules=[AgentReply, Decision, Resolution])
+        )
         self.config = {"configurable": {"thread_id": str(uuid.uuid4())}}
 
     # رسالة جديدة من العميل

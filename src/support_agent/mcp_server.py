@@ -18,7 +18,7 @@ from support_agent.models import (
     StaffApproval,
 )
 
-server = FastMCP("electronics-store")
+server = FastMCP("electronics-store", log_level="WARNING")
 
 
 # السيرفر بياخد إعداداته من البرنامج اللي شغله ومش من الموديل
