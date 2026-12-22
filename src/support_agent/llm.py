@@ -12,7 +12,11 @@ from support_agent.settings import Settings
 # نسخة واحدة لكل شركة حتى لو الموديل اتبنى أكتر من مرة
 @lru_cache
 def _rate_limiter(provider: str, requests_per_minute: float) -> InMemoryRateLimiter:
-    return InMemoryRateLimiter(requests_per_second=requests_per_minute / 60)
+    return InMemoryRateLimiter(
+        requests_per_second=requests_per_minute / 60,
+        # بعد فترة هدوء مسموح بكام طلب ورا بعض عشان العرض يبقى أسرع
+        max_bucket_size=max(1, requests_per_minute // 3),
+    )
 
 
 # بترجع الموديلات اللي ليها مفتاح والأول هو الأساسي والباقي احتياطي

@@ -165,8 +165,10 @@ def test_broken_database_is_reported_to_the_model(broken_context):
 def test_backup_model_answers_when_the_main_one_fails(context, monkeypatch):
     monkeypatch.setattr("asyncio.sleep", no_sleep)
     backup = FakeModel(script=[final("answer", "From the backup.")], seen=[])
-    chat, _ = start(context, *[ConnectionError("down")] * 5, backup=backup)
+    chat, model = start(context, *[ConnectionError("down")] * 5, backup=backup)
     assert chat.send("Hello").reply.message == "From the backup."
+    # الأساسي اتجرب مرة واحدة بس قبل ما نروح للاحتياطي
+    assert len(model.seen) == 1
 
 
 def test_model_failure_gives_a_handover_reply(context, monkeypatch):

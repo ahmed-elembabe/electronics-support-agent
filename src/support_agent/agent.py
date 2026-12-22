@@ -138,7 +138,9 @@ class SupportChat:
             ToolErrorMiddleware(on_error=describe_tool_error),
         ]
         if backup_models:
-            middleware.insert(1, ModelFallbackMiddleware(*backup_models))
+            # الاحتياطي بيرد على طول من غير ما نستنى الأساسي
+            # ولو الاتنين وقعوا بنستنى شوية ونجربهم تاني
+            middleware.insert(2, ModelFallbackMiddleware(*backup_models))
         return create_agent(
             model=main_model,
             tools=[
