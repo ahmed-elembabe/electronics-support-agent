@@ -21,8 +21,26 @@ All parts are built and covered by automated tests: the store data, the tools, t
 server, document search, the demo screen and the evaluation runner.
 
 The agent tests use a scripted fake model. They check the code around the model, not how well a
-real model decides. **No evaluation with a real model has been run yet**, so this repository makes
-no claim about accuracy.
+real model decides. That is the job of the evaluation below.
+
+## Evaluation results
+
+The 19 cases in `data/eval/cases.json` were run once with each version of the prompt. The main
+model was `gemini-3.5-flash-lite`. When it did not answer, `openai/gpt-oss-120b` on Groq took over.
+
+| Correct in 19 cases       | First run | After the prompt fix |
+| ------------------------- | --------- | -------------------- |
+| Decision                  | 18        | 18                   |
+| Tools                     | 18        | 19                   |
+| Sources                   | 16        | 19                   |
+| All three                 | 14        | 18                   |
+
+The remaining failure is `change-of-mind-opened`: the customer says they tried the laptop for a few
+days, and the agent asks whether the box was opened instead of refusing the return.
+
+The prompt was changed after reading the first results and tested on the same cases, so the second
+column is likely to be better than the result on new messages. The full output of the last run is
+in `results/evaluation.json`.
 
 ## Setup
 
@@ -58,9 +76,10 @@ uv run python -m support_agent.evaluation
 ```
 
 This runs the 19 cases in `data/eval/cases.json` with the real model and saves the actual decision,
-tools and sources next to the expected ones in `results/evaluation.json`. If a free quota runs out,
-run the same command later: finished cases are not repeated. Add `--fresh` to start over. The runner
-approves return requests automatically, in place of a staff member.
+tools and sources next to the expected ones in `results/evaluation.json`. That file already holds the
+last run, so add `--fresh` to start over. If a free quota runs out, run the command again without
+`--fresh`: finished cases are not repeated. The runner approves return requests automatically, in
+place of a staff member.
 
 ## Run the tests
 
@@ -116,6 +135,7 @@ Started this way, it has no approval secret and refuses every save.
 app.py                      demo screen
 data/kb/                    store policies and product guides
 data/eval/cases.json        evaluation cases with expected decisions
+results/evaluation.json     output of the last evaluation run
 src/support_agent/
   agent.py                  agent, staff pause, reply checks
   prompts.py                all text the model reads

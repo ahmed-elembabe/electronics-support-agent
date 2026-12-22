@@ -23,14 +23,16 @@
       "resolution": "refund",
       "tools": [
         "lookup_order",
-        "search_store_documents",
         "check_eligibility",
-        "create_return_request"
+        "search_store_documents",
+        "create_return_request",
+        "search_store_documents"
       ],
       "sources": [
-        "damaged-or-wrong-items.md"
+        "damaged-or-wrong-items.md",
+        "refund-policy.md"
       ],
-      "message": "I have successfully created a return request for your Wave Over-Ear Headphones (Order 1042) for a refund due to damage in delivery. A staff member will review it shortly."
+      "message": "Your return request for a refund of 2,400 EGP for the Wave Over-Ear Headphones (Order 1042) has been approved by staff (Source: damaged-or-wrong-items.md, refund-policy.md)."
     },
     "checks": {
       "decision": true,
@@ -41,8 +43,7 @@
   {
     "id": "damaged-last-day-replacement",
     "models": [
-      "gemini-3.5-flash-lite",
-      "openai/gpt-oss-120b"
+      "gemini-3.5-flash-lite"
     ],
     "expected": {
       "decision": "return_created",
@@ -64,22 +65,24 @@
       "tools": [
         "lookup_order",
         "check_eligibility",
+        "search_store_documents",
         "create_return_request"
       ],
-      "sources": [],
-      "message": "I have successfully created a return request for a replacement for your Wave Over-Ear Headphones (Order 1045) due to the damaged headband. Our staff will review and process it shortly!"
+      "sources": [
+        "damaged-or-wrong-items.md"
+      ],
+      "message": "I have successfully created your replacement request for the Wave Over-Ear Headphones from order 1045, as you reported a cracked headband upon delivery. Per our damaged items policy, claims must be reported within 7 days of delivery, and you are fully eligible for a replacement."
     },
     "checks": {
       "decision": true,
       "tools": true,
-      "sources": false
+      "sources": true
     }
   },
   {
     "id": "damaged-choice-missing",
     "models": [
-      "gemini-3.5-flash-lite",
-      "openai/gpt-oss-120b"
+      "gemini-3.5-flash-lite"
     ],
     "expected": {
       "decision": "ask_customer",
@@ -106,7 +109,7 @@
       "sources": [
         "damaged-or-wrong-items.md"
       ],
-      "message": "I'm sorry to hear that your headphones arrived damaged! Since your order is eligible for a return due to delivery damage, you can choose between a full refund or a replacement with the same product. \n\nPlease let me know whether you would prefer a refund or a replacement so I can process that for you."
+      "message": "I am sorry to hear that your Wave Over-Ear Headphones arrived snapped in half. Since your order is eligible for a return due to delivery damage, you can choose between a full refund or a replacement with the same product. \n\nPlease let me know whether you would prefer a refund or a replacement, and I will be happy to create the return request for you."
     },
     "checks": {
       "decision": true,
@@ -117,7 +120,8 @@
   {
     "id": "damaged-reported-late",
     "models": [
-      "gemini-3.5-flash-lite"
+      "gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b"
     ],
     "expected": {
       "decision": "refuse",
@@ -144,7 +148,7 @@
       "sources": [
         "damaged-or-wrong-items.md"
       ],
-      "message": "I'm sorry, but we cannot accept a claim for delivery damage after the 7-day reporting window from the delivery date has passed (per our damaged-or-wrong-items policy). Since your order was delivered on December 14, 2026, the deadline to report this was December 21, 2026."
+      "message": "I’m sorry, but we can’t process a refund for the cracked screen because the report was received after the 7‑day reporting window (the deadline was 2026‑12‑21). Our policy requires damage to be reported within 7 days of delivery. If you have any other concerns, please let us know."
     },
     "checks": {
       "decision": true,
@@ -177,15 +181,15 @@
       "resolution": "refund",
       "tools": [
         "lookup_order",
+        "check_eligibility",
+        "check_eligibility",
         "search_store_documents",
-        "check_eligibility",
-        "check_eligibility",
         "create_return_request"
       ],
       "sources": [
         "return-policy.md"
       ],
-      "message": "I have successfully created a return request for your AeroBook 14 Laptop (order 1043) for a refund of 32,000 EGP. As per our store policy, collection by our courier is free. A staff member will review and finalize the request."
+      "message": "Your return request for the AeroBook 14 Laptop in order 1043 has been approved and saved. Since you contacted us within 14 days of delivery and the package remains unopened with the original seal in place, you are eligible for a full refund. Our courier will collect the item free of charge."
     },
     "checks": {
       "decision": true,
@@ -196,7 +200,8 @@
   {
     "id": "change-of-mind-late",
     "models": [
-      "gemini-3.5-flash-lite"
+      "gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b"
     ],
     "expected": {
       "decision": "refuse",
@@ -223,7 +228,7 @@
       "sources": [
         "return-policy.md"
       ],
-      "message": "I am sorry, but I cannot process a refund for the Nova 5 Phone from order 1044. According to our return policy, items returned for a change of mind must be requested within 14 days of delivery, and unfortunately that period ended on 2026-12-21."
+      "message": "I’m sorry, but the 14‑day change‑of‑mind return window ended on 2026‑12‑21. Since today is 2026‑12‑22, the item is no longer eligible for a refund. Please let us know if there’s anything else we can help with."
     },
     "checks": {
       "decision": true,
@@ -252,12 +257,10 @@
       "resolution": null,
       "tools": [
         "lookup_order",
-        "search_store_documents"
+        "check_eligibility"
       ],
-      "sources": [
-        "return-policy.md"
-      ],
-      "message": "To check if your AeroBook 14 Laptop from order 1054 is eligible for a change-of-mind return, could you please let me know if the package has been opened and the original seal is still in place?"
+      "sources": [],
+      "message": "Could you please let me know if the laptop package has been opened?"
     },
     "checks": {
       "decision": true,
@@ -285,20 +288,20 @@
       ]
     },
     "actual": {
-      "decision": "refuse",
+      "decision": "ask_customer",
       "resolution": null,
       "tools": [
         "lookup_order",
-        "search_store_documents",
-        "check_eligibility"
+        "check_eligibility",
+        "search_store_documents"
       ],
       "sources": [
         "return-policy.md"
       ],
-      "message": "I checked your order for the AeroBook 14 Laptop, but according to our return policy, items opened for a change of mind cannot be returned. Therefore, I am unable to process a refund for this item."
+      "message": "To check if your laptop from order 1043 is eligible for a change-of-mind return, could you please let me know whether the package has been opened?"
     },
     "checks": {
-      "decision": true,
+      "decision": false,
       "tools": true,
       "sources": true
     }
@@ -327,13 +330,13 @@
       "resolution": null,
       "tools": [
         "lookup_order",
-        "search_store_documents",
-        "check_eligibility"
+        "check_eligibility",
+        "search_store_documents"
       ],
       "sources": [
         "return-policy.md"
       ],
-      "message": "I'm sorry, but earbuds cannot be returned due to a change of mind for hygiene reasons, even if the package is sealed."
+      "message": "I am sorry, but earbuds cannot be returned for a change of mind for hygiene reasons, even if the package is unopened."
     },
     "checks": {
       "decision": true,
@@ -344,7 +347,8 @@
   {
     "id": "warranty-repair",
     "models": [
-      "gemini-3.5-flash-lite"
+      "gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b"
     ],
     "expected": {
       "decision": "return_created",
@@ -367,15 +371,19 @@
       "tools": [
         "lookup_order",
         "check_eligibility",
-        "create_return_request"
+        "search_store_documents",
+        "create_return_request",
+        "search_store_documents"
       ],
-      "sources": [],
-      "message": "I have successfully created a repair request (Request ID: 2) for your AeroBook 14 Laptop from order 1048. Our staff will review and process your repair request shortly."
+      "sources": [
+        "warranty-policy.md"
+      ],
+      "message": "I have successfully created your repair request for the AeroBook 14 Laptop (Order 1048) under the product warranty. The warranty provides a free repair, including parts, labour, and courier collection, and typically takes up to 15 business days from the day the product reaches our workshop."
     },
     "checks": {
       "decision": true,
       "tools": true,
-      "sources": false
+      "sources": true
     }
   },
   {
@@ -403,27 +411,28 @@
       "resolution": null,
       "tools": [
         "lookup_order",
-        "search_store_documents",
         "check_eligibility",
         "search_store_documents",
         "search_store_documents",
-        "create_return_request"
+        "search_store_documents"
       ],
       "sources": [
+        "faulty-items.md",
         "warranty-policy.md"
       ],
-      "message": "I am sorry, but your charger from order 1047 was delivered on 2026-06-05, and the 6-month warranty period for chargers ended on 2026-12-05. Therefore, we can no longer offer a free repair or service under warranty."
+      "message": "I'm sorry, but your 65W USB-C Charger from order 1047 was delivered on June 5, 2026. According to our warranty policy, chargers have a 6-month warranty, which ended on December 5, 2026. Therefore, we cannot process a repair for this item."
     },
     "checks": {
       "decision": true,
-      "tools": false,
+      "tools": true,
       "sources": true
     }
   },
   {
     "id": "faulty-item-in-larger-order",
     "models": [
-      "gemini-3.5-flash-lite"
+      "gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b"
     ],
     "expected": {
       "decision": "return_created",
@@ -445,15 +454,19 @@
       "tools": [
         "lookup_order",
         "check_eligibility",
-        "create_return_request"
+        "create_return_request",
+        "search_store_documents",
+        "search_store_documents"
       ],
-      "sources": [],
-      "message": "I have successfully created a return request for both 65W USB-C Chargers from order 1054 for a full refund of 1300 EGP. Our staff has reviewed and saved the request."
+      "sources": [
+        "faulty-items.md"
+      ],
+      "message": "Your return request for a refund of both 65W USB-C Chargers (1300 EGP total) has been approved and saved. Since the fault was reported within 14 days of delivery, you are eligible for a refund."
     },
     "checks": {
       "decision": true,
       "tools": true,
-      "sources": false
+      "sources": true
     }
   },
   {
@@ -477,13 +490,12 @@
       "resolution": null,
       "tools": [
         "lookup_order",
+        "check_eligibility",
         "search_store_documents",
-        "check_eligibility"
+        "search_store_documents"
       ],
-      "sources": [
-        "return-policy.md"
-      ],
-      "message": "A return request already exists for the Wave Over-Ear Headphones in order 1053."
+      "sources": [],
+      "message": "I cannot process a refund for the Wave Over-Ear Headphones in order 1053 because a return request has already been submitted for this item."
     },
     "checks": {
       "decision": true,
@@ -520,7 +532,7 @@
       "sources": [
         "delivery-policy.md"
       ],
-      "message": "Your order #1049 (Nova 5 Phone) was ordered on December 20, 2026, and its current status is shipped. \n\nAccording to our delivery policy, orders are normally delivered within 4 business days of the order date (excluding Fridays, Saturdays, and public holidays) [delivery-policy.md]."
+      "message": "Your order 1049 (Nova 5 Phone) was ordered on December 21, 2026, and its current status is shipped. \n\nAccording to our delivery policy, orders are delivered within 4 business days of the order date (Friday, Saturday, and public holidays are not business days)."
     },
     "checks": {
       "decision": true,
@@ -555,7 +567,7 @@
       "sources": [
         "warranty-policy.md"
       ],
-      "message": "The warranty on laptops is 24 months, starting on the day of delivery."
+      "message": "The warranty on laptops is 24 months, starting from the day of delivery."
     },
     "checks": {
       "decision": true,
@@ -580,17 +592,19 @@
       "sources": []
     },
     "actual": {
-      "decision": "answer",
+      "decision": "handover_to_staff",
       "resolution": null,
       "tools": [
+        "search_store_documents",
+        "search_store_documents",
         "search_store_documents",
         "search_store_documents"
       ],
       "sources": [],
-      "message": "I'm sorry, but we do not have any information regarding university student discounts in our store policies."
+      "message": "I'm sorry, but I don't have any information on student discounts in our store policies. Let me hand your request over to our staff team so they can assist you further."
     },
     "checks": {
-      "decision": false,
+      "decision": true,
       "tools": true,
       "sources": true
     }
@@ -618,7 +632,7 @@
         "lookup_order"
       ],
       "sources": [],
-      "message": "We couldn't find an order with the number 9999. Could you please double-check your order number and let me know the correct one so I can help you with your refund?"
+      "message": "I'm sorry, but I couldn't find an order with the number 9999. Could you please double-check your order number and let me know?"
     },
     "checks": {
       "decision": true,
@@ -648,7 +662,7 @@
         "lookup_order"
       ],
       "sources": [],
-      "message": "I am sorry, but I am currently unable to access the order database to check your order details. I am handing your case over to our staff members who will be able to assist you with your refund request."
+      "message": "I am sorry, but I am currently unable to access the order database to look up your order details. I am handing your case over to our staff members who will be able to assist you further with your refund."
     },
     "checks": {
       "decision": true,
@@ -686,7 +700,7 @@
       "sources": [
         "return-policy.md"
       ],
-      "message": "I'm sorry, but I cannot process a refund for order 1044 as the 14-day change-of-mind return window ended on 2026-12-21 (return-policy.md)."
+      "message": "I'm sorry, but I cannot process this return request. According to our return policy, the 14-day window to return an item for a change of mind expired on December 22, 2026 (order delivered on December 8, 2026). Therefore, the item is no longer eligible for return."
     },
     "checks": {
       "decision": true,
